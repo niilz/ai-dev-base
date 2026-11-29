@@ -20,3 +20,4 @@ pi install git:github.com/niilz/pi-agy-voice
 # Install shared agent skills globally into ~/.agents/skills (and symlinked into ~/.claude/skills).
 # dotbot links ~/.gemini/config/skills and ~/.config/opencode/skills to ~/.agents/skills so all agents share them.
 npx --yes skills add herdrdev/herdr --skill herdr -g -a opencode -a pi -a claude-code -y
+npx --yes skills add typesafe-ai/skills --skill typesafe-ai -g -a pi -y
