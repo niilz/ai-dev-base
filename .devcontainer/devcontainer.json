@@ -13,6 +13,7 @@
         2222,
         1234
     ],
+    "appPort": ["127.0.0.1:4720:4720"],
     "features": {
         "ghcr.io/w3cj/devcontainer-features/firewall:latest": {
             "verbose": true,
