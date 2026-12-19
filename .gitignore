@@ -3,3 +3,5 @@
 *.crt
 AGENTS.md
 SESSION.md
+
+/tmp
