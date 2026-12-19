@@ -59,6 +59,10 @@ RUN --mount=type=secret,id=gitlab_key \
     git clone git@gitlab.com:niilz/dev-configs.git /opt/dev-configs && \
     rm -rf ~/.ssh
 
+# Install sanitized fish prompt hook for firewall verbose notifications
+# (upstream firewall feature only hooks bash and zsh via /etc/profile.d).
+COPY --chown=root:root --chmod=0644 scripts/firewall-verbose.fish /etc/fish/conf.d/firewall-verbose.fish
+
 # Switch to the vscode user
 USER vscode
 WORKDIR /home/vscode
