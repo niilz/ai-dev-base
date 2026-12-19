@@ -1,5 +1,6 @@
 - defaults:
     link:
+      force: true
       ignore-missing: true
       relink: true
 
@@ -10,7 +11,6 @@
     - ~/.config/fish
     - ~/.config/nvim
     - ~/.config/herdr
-    - ~/.config/opencode
     - ~/.config/gh
     - ~/.gemini
     - ~/.gemini/config
@@ -34,14 +34,12 @@
     ~/.gemini/settings.json: agentic/.gemini/settings.json
     ~/.gemini/config/hooks.json: agentic/.gemini/config/hooks.json
     ~/.gemini/config/skills: ~/.agents/skills
-    ~/.config/opencode/skills: ~/.agents/skills
     ~/.gemini/rules/:
       glob: true
       path: agentic/.gemini/rules/*
     ~/.gemini/GEMINI.md: /opt/agent-rules/GEMINI.md
     ~/.claude/CLAUDE.md: /opt/agent-rules/CLAUDE.md
     ~/.pi/agent/AGENTS.md: agentic/AGENTS.md
-    ~/.pi/agent/mcp.json: agentic/mcp/pi-mcp.json
     ~/.pi/agent/extensions/:
       glob: true
       path: agentic/.pi/agent/extensions/*
