@@ -31,7 +31,6 @@
     ~/.config/nvim/filetype.vim: editor/nvim/filetype.vim
     ~/.config/nvim/.prettierrc.yml: editor/nvim/.prettierrc.yml
     ~/.config/herdr/config.toml: terminal/herdr/config.toml
-    $PWD/AGENTS.md: agentic/AGENTS.md
     ~/.gemini/settings.json: agentic/.gemini/settings.json
     ~/.gemini/config/hooks.json: agentic/.gemini/config/hooks.json
     ~/.gemini/config/skills: ~/.agents/skills
@@ -39,8 +38,9 @@
     ~/.gemini/rules/:
       glob: true
       path: agentic/.gemini/rules/*
-    ~/.gemini/GEMINI.md: agentic/.gemini/GEMINI.md
-    ~/.claude/CLAUDE.md: agentic/.claude/CLAUDE.md
+    ~/.gemini/GEMINI.md: /opt/agent-rules/GEMINI.md
+    ~/.claude/CLAUDE.md: /opt/agent-rules/CLAUDE.md
+    ~/.pi/agent/AGENTS.md: agentic/AGENTS.md
     ~/.pi/agent/mcp.json: agentic/mcp/pi-mcp.json
     ~/.pi/agent/extensions/:
       glob: true

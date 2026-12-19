@@ -59,6 +59,15 @@ RUN --mount=type=secret,id=gitlab_key \
     git clone git@gitlab.com:niilz/dev-configs.git /opt/dev-configs && \
     rm -rf ~/.ssh
 
+# Build combined read-only global rule files for agy (GEMINI.md) and Claude Code
+# (CLAUDE.md) by appending shared AGENTS.md instructions. This guarantees every
+# agent loads the global rules in any workspace without placing symlinks inside
+# project repositories or conflicting with project-specific AGENTS.md files.
+RUN mkdir -p /opt/agent-rules && \
+    { cat /opt/dev-configs/agentic/.gemini/GEMINI.md; printf '\n\n'; cat /opt/dev-configs/agentic/AGENTS.md; } > /opt/agent-rules/GEMINI.md && \
+    { cat /opt/dev-configs/agentic/.claude/CLAUDE.md; printf '\n\n'; cat /opt/dev-configs/agentic/AGENTS.md; } > /opt/agent-rules/CLAUDE.md && \
+    chmod 0644 /opt/agent-rules/GEMINI.md /opt/agent-rules/CLAUDE.md
+
 # Install sanitized fish prompt hook for firewall verbose notifications
 # (upstream firewall feature only hooks bash and zsh via /etc/profile.d).
 COPY --chown=root:root --chmod=0644 scripts/firewall-verbose.fish /etc/fish/conf.d/firewall-verbose.fish
