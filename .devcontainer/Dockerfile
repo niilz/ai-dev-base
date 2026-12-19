@@ -17,28 +17,41 @@ RUN apt-get update && \
 
 # Install prerequisites
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends adb fish fzf pipx unzip pulseaudio-utils ffmpeg libasound2t64 \
-    && curl -sS https://starship.rs/install.sh | sh -s -- -y \
-    && curl -fsSL https://herdr.dev/install.sh | HERDR_INSTALL_DIR=/usr/local/bin sh \
+    && apt-get install -y --no-install-recommends adb fish fzf pipx unzip pulseaudio-utils ffmpeg libasound2t64 trash-cli \
+    && rm -rf /var/lib/apt/lists/* \
+    && (curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 https://starship.rs/install.sh -o /tmp/starship-install.sh \
+        || { echo "ERROR: Failed to download Starship installer" >&2; exit 1; }) \
+    && sh /tmp/starship-install.sh -y \
+    && rm -f /tmp/starship-install.sh \
+    && (curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 https://herdr.dev/install.sh -o /tmp/herdr-install.sh \
+        || { echo "ERROR: Failed to download Herdr installer" >&2; exit 1; }) \
+    && HERDR_INSTALL_DIR=/usr/local/bin sh /tmp/herdr-install.sh \
+    && rm -f /tmp/herdr-install.sh \
     && PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install dotbot
 
 # Install Neovim natively (supports arm64 and x86_64)
 ARG NVIM_VERSION=stable
 RUN ARCH=$(uname -m) && \
     if [ "$ARCH" = "aarch64" ]; then NVIM_ARCH="arm64"; else NVIM_ARCH="x86_64"; fi && \
-    curl -sL "https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/nvim-linux-${NVIM_ARCH}.tar.gz" -o nvim.tar.gz && \
+    URL="https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/nvim-linux-${NVIM_ARCH}.tar.gz" && \
+    (curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 "$URL" -o nvim.tar.gz \
+        || { echo "ERROR: Failed to download Neovim from $URL" >&2; exit 1; }) && \
     mkdir -p /opt/nvim && \
     tar -xzf nvim.tar.gz -C /opt/nvim --strip-components=1 && \
     ln -sf /opt/nvim/bin/nvim /usr/local/bin/nvim && \
     rm nvim.tar.gz
 
-# Install Lua Language Server
+# Install Lua Language Server natively (supports arm64 and x64)
 ARG LUA_LS_VERSION=3.18.2
-RUN curl -sL "https://github.com/LuaLS/lua-language-server/releases/download/${LUA_LS_VERSION}/lua-language-server-${LUA_LS_VERSION}-linux-x64.tar.gz" -o lua-language-server.tar.gz \
-    && mkdir -p /opt/lua-language-server \
-    && tar -xzf lua-language-server.tar.gz -C /opt/lua-language-server \
-    && ln -s /opt/lua-language-server/bin/lua-language-server /usr/local/bin/lua-language-server \
-    && rm lua-language-server.tar.gz
+RUN ARCH=$(uname -m) && \
+    if [ "$ARCH" = "aarch64" ]; then LUA_LS_ARCH="arm64"; else LUA_LS_ARCH="x64"; fi && \
+    URL="https://github.com/LuaLS/lua-language-server/releases/download/${LUA_LS_VERSION}/lua-language-server-${LUA_LS_VERSION}-linux-${LUA_LS_ARCH}.tar.gz" && \
+    (curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 "$URL" -o lua-language-server.tar.gz \
+        || { echo "ERROR: Failed to download Lua Language Server from $URL" >&2; exit 1; }) && \
+    mkdir -p /opt/lua-language-server && \
+    tar -xzf lua-language-server.tar.gz -C /opt/lua-language-server && \
+    ln -sf /opt/lua-language-server/bin/lua-language-server /usr/local/bin/lua-language-server && \
+    rm lua-language-server.tar.gz
 
 # Install Java 21 from official Eclipse Temurin image (cached locally in Docker daemon)
 COPY --from=eclipse-temurin:21-jdk /opt/java/openjdk /opt/java/openjdk
@@ -48,8 +61,9 @@ ENV PATH="${JAVA_HOME}/bin:${PATH}"
 # Install JADX Headless MCP
 ARG JADX_MCP_VERSION=0.7.1
 RUN mkdir -p /opt/jadx && \
-    curl -sL "https://github.com/1013503897/jadx-headless-mcp/releases/download/v${JADX_MCP_VERSION}/jadx-headless-mcp-${JADX_MCP_VERSION}-all.jar" \
-         -o /opt/jadx/jadx-headless-mcp.jar && \
+    URL="https://github.com/1013503897/jadx-headless-mcp/releases/download/v${JADX_MCP_VERSION}/jadx-headless-mcp-${JADX_MCP_VERSION}-all.jar" && \
+    (curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 "$URL" -o /opt/jadx/jadx-headless-mcp.jar \
+        || { echo "ERROR: Failed to download JADX Headless MCP from $URL" >&2; exit 1; }) && \
     chmod 644 /opt/jadx/jadx-headless-mcp.jar
 
 # Clone dev-configs using build secret as root
