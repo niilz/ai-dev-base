@@ -49,7 +49,6 @@
         "VISUAL": "nvim",
         "SHELL": "/usr/bin/fish",
         "ANTIGRAVITY_MIC": "host.docker.internal:4713",
-        "HERDR_CONFIG_PATH": "${containerWorkspaceFolder}/.local/herdr/herdr.toml",
         "NODE_OPTIONS": "--use-system-ca",
         "HF_HUB_CACHE": "/home/vscode/models"
     },
@@ -65,6 +64,6 @@
         "source=${localEnv:MODELS_HOME},target=/home/vscode/models,type=bind,consistency=cached,readonly",
         "source=herdr-state-${localWorkspaceFolderBasename},target=/home/vscode/.config/herdr,type=volume"
     ],
-    "initializeCommand": "mkdir -p .local/fish .local/gemini .local/claude .local/herdr .local/pi .local/gh",
+    "initializeCommand": "mkdir -p .local/fish .local/gemini .local/claude .local/pi .local/gh",
     "postCreateCommand": "/opt/post-create.sh"
 }
